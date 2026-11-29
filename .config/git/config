@@ -1,0 +1,41 @@
+[core]
+    editor = nvim
+    excludesfile = ~/.config/git/.gitignore_global
+    pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    file-modified-label = "modified:"
+    hunk-header-style = omit
+    navigate = true
+    syntax-theme = Dracula
+
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    process = git-lfs filter-process
+    required = true
+    smudge = git-lfs smudge -- %f
+
+[init]
+    defaultBranch = main
+
+[merge]
+    conflictstyle = zdiff3
+
+[pull]
+    rebase = true
+
+[push]
+    autoSetupRemote = true
+
+[fetch]
+    prune = true
+
+[user]
+    email = kharkwalsuraj13@gmail.com
+    name = Suraj Kharkwal
+
+[advice]
+    skippedCherryPicks = false
