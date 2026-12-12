@@ -9,7 +9,8 @@ require("core.keymaps")
 require("editor.statusline")
 require("editor.messages")
 
--- Plugins (completion before lsp: lsp.lua enables servers with the capabilities completion.lua sets; mini before bufferline: mini.icons provides its icons)
+-- Plugins (completion before lsp: lsp.lua enables servers with the capabilities completion.lua
+-- sets; mini before bufferline: mini.icons provides its icons)
 require("plugins.completion")
 require("plugins.lsp")
 require("plugins.mini")

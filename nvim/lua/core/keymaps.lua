@@ -48,21 +48,34 @@ map("n", "N", "'nN'[v:searchforward] . 'zzzv'", { expr = true, desc = "Previous 
 local severity = vim.diagnostic.severity
 
 local function toggle_list(is_open, open, close)
-    return function() vim.cmd(is_open() and close or open) end
+    return function()
+        vim.cmd(is_open() and close or open)
+    end
 end
 
 local function jump(count, level)
-    return function() vim.diagnostic.jump({ count = count, severity = level }) end
+    return function()
+        vim.diagnostic.jump({ count = count, severity = level })
+    end
 end
 
-local function quickfix_open() return vim.fn.getqflist({ winid = 0 }).winid ~= 0 end
+local function quickfix_open()
+    return vim.fn.getqflist({ winid = 0 }).winid ~= 0
+end
 
-local function loclist_open() return vim.fn.getloclist(0, { winid = 0 }).winid ~= 0 end
+local function loclist_open()
+    return vim.fn.getloclist(0, { winid = 0 }).winid ~= 0
+end
 
 map("n", "]q", "<cmd>cnext<cr>", { desc = "Next quickfix" })
 map("n", "[q", "<cmd>cprevious<cr>", { desc = "Previous quickfix" })
 map("n", "<leader>xq", toggle_list(quickfix_open, "copen", "cclose"), { desc = "Toggle quickfix" })
-map("n", "<leader>xl", toggle_list(loclist_open, "lopen", "lclose"), { desc = "Toggle location list" })
+map(
+    "n",
+    "<leader>xl",
+    toggle_list(loclist_open, "lopen", "lclose"),
+    { desc = "Toggle location list" }
+)
 map("n", "]e", jump(1, severity.ERROR), { desc = "Next error" })
 map("n", "[e", jump(-1, severity.ERROR), { desc = "Previous error" })
 map("n", "]w", jump(1, severity.WARN), { desc = "Next warning" })

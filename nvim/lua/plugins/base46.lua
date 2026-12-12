@@ -8,7 +8,9 @@ local api = vim.api
 local function color(groups, attr)
     for _, name in ipairs(groups) do
         local hl = api.nvim_get_hl(0, { name = name, link = false })
-        if hl[attr] then return hl[attr] end
+        if hl[attr] then
+            return hl[attr]
+        end
     end
 end
 
@@ -35,11 +37,7 @@ local function apply_highlights()
         link = false,
     })
 
-    local bg = buffer.bg
-        or b30.darker_black
-        or b30.one_bg
-        or b30.black
-        or status.bg
+    local bg = buffer.bg or b30.darker_black or b30.one_bg or b30.black or status.bg
 
     local fg = status.fg or color({ "Normal" }, "fg")
     local dark = b30.black or color({ "Normal" }, "bg") or bg

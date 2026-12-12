@@ -24,15 +24,3 @@ else
     alias ls 'ls --color=auto --group-directories-first'
     alias ll 'ls -lAh'
 end
-
-# Shortcuts
-abbr -a .. 'cd ..'
-abbr -a ... 'cd ../..'
-abbr -a v nvim
-abbr -a g git
-abbr -a gs 'git status -sb'
-abbr -a ga 'git add'
-abbr -a gc 'git commit'
-abbr -a gd 'git diff'
-abbr -a gl 'git log --oneline --graph --decorate -20'
-abbr -a gp 'git push'

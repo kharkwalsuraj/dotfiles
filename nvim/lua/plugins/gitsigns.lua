@@ -5,7 +5,9 @@ local gs = require("gitsigns")
 ---@type Gitsigns.Config
 local opts = {
     on_attach = function(buf)
-        local function map(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc }) end
+        local function map(mode, lhs, rhs, desc)
+            vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc })
+        end
 
         local function nav(direction, key)
             return function()
@@ -18,7 +20,9 @@ local opts = {
         end
 
         local function range(action)
-            return function() action({ vim.fn.line("."), vim.fn.line("v") }) end
+            return function()
+                action({ vim.fn.line("."), vim.fn.line("v") })
+            end
         end
 
         map("n", "]c", nav("next", "]c"), "Next hunk")
@@ -32,11 +36,17 @@ local opts = {
         map("n", "<leader>hR", gs.reset_buffer, "Reset buffer")
         map("n", "<leader>hp", gs.preview_hunk, "Preview hunk")
         map("n", "<leader>hi", gs.preview_hunk_inline, "Preview hunk inline")
-        map("n", "<leader>hb", function() gs.blame_line({ full = true }) end, "Blame line")
+        map("n", "<leader>hb", function()
+            gs.blame_line({ full = true })
+        end, "Blame line")
         map("n", "<leader>hd", gs.diffthis, "Diff this")
-        map("n", "<leader>hD", function() gs.diffthis("~") end, "Diff against last commit")
+        map("n", "<leader>hD", function()
+            gs.diffthis("~")
+        end, "Diff against last commit")
         map("n", "<leader>hq", gs.setqflist, "Hunks to quickfix")
-        map("n", "<leader>hQ", function() gs.setqflist("all") end, "All hunks to quickfix")
+        map("n", "<leader>hQ", function()
+            gs.setqflist("all")
+        end, "All hunks to quickfix")
 
         map("n", "<leader>ub", gs.toggle_current_line_blame, "Toggle line blame")
         map("n", "<leader>uw", gs.toggle_word_diff, "Toggle word diff")

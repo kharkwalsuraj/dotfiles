@@ -28,7 +28,9 @@ vim.api.nvim_create_autocmd("FileType", {
     pattern = "msg",
     callback = function()
         local win = ui2.wins.msg
-        if win and vim.api.nvim_win_is_valid(win) then vim.wo[win].winhighlight = "Normal:NormalFloat,NormalNC:Normal,FloatBorder:FloatBorder" end
+        if win and vim.api.nvim_win_is_valid(win) then
+            vim.wo[win].winhighlight = "Normal:NormalFloat,NormalNC:Normal,FloatBorder:FloatBorder"
+        end
     end,
 })
 
@@ -40,11 +42,14 @@ if ok and type(messages) == "table" then
             set_pos(target)
             local win = ui2.wins.msg
             if (target == "msg" or target == nil) and win and vim.api.nvim_win_is_valid(win) then
-                pcall(vim.api.nvim_win_set_config, win, { relative = "editor", anchor = "NE", row = 1, col = vim.o.columns })
+                pcall(
+                    vim.api.nvim_win_set_config,
+                    win,
+                    { relative = "editor", anchor = "NE", row = 1, col = vim.o.columns }
+                )
             end
         end
     end
 end
 
 vim.keymap.set("n", "<leader>mm", "<cmd>messages<cr>", { desc = "Message history" })
-

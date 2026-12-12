@@ -17,7 +17,11 @@ local opts = {
         keymap = { preset = "cmdline", ["<Right>"] = false, ["<Left>"] = false },
         completion = {
             list = { selection = { preselect = false } },
-            menu = { auto_show = function() return vim.fn.getcmdtype() == ":" end },
+            menu = {
+                auto_show = function()
+                    return vim.fn.getcmdtype() == ":"
+                end,
+            },
             ghost_text = { enabled = true },
         },
     },

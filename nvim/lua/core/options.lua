@@ -76,7 +76,8 @@ opt.wildmode = "longest:full,full"
 opt.wildignore:append({ "*/node_modules/*", "*.o", "*.obj", "*.pyc", "*.class", "*.jar" })
 
 -- Cursor shapes
-opt.guicursor = "n-v-c:block,i-ci-ve:ver25,r-cr:hor20,o:hor50,a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor,sm:block-blinkwait175-blinkoff150-blinkon175"
+opt.guicursor =
+    "n-v-c:block,i-ci-ve:ver25,r-cr:hor20,o:hor50,a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor,sm:block-blinkwait175-blinkoff150-blinkon175"
 
 -- Folding (treesitter)
 opt.foldmethod = "expr"
@@ -84,10 +85,9 @@ opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldtext = ""
 opt.foldlevel = 99
 
-
 vim.g.clipboard = {
-  name = "dms",
-  copy = { ["+"] = { "dms", "cl", "copy" }, ["*"] = { "dms", "cl", "copy" } },
-  paste = { ["+"] = { "dms", "cl", "paste" }, ["*"] = { "dms", "cl", "paste" } },
-  cache_enabled = 0,
+    name = "dms",
+    copy = { ["+"] = { "dms", "cl", "copy" }, ["*"] = { "dms", "cl", "copy" } },
+    paste = { ["+"] = { "dms", "cl", "paste" }, ["*"] = { "dms", "cl", "paste" } },
+    cache_enabled = 0,
 }

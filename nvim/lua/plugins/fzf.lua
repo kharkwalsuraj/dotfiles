@@ -3,17 +3,24 @@ vim.pack.add({ "https://github.com/ibhagwan/fzf-lua" }, { confirm = false })
 local fzf = require("fzf-lua")
 local map = vim.keymap.set
 
-local function toggle_smart_case(selected, opts) return fzf.actions.toggle_flag(selected, vim.tbl_extend("force", opts, { toggle_flag = "--smart-case" })) end
+local function toggle_smart_case(selected, opts)
+    return fzf.actions.toggle_flag(
+        selected,
+        vim.tbl_extend("force", opts, { toggle_flag = "--smart-case" })
+    )
+end
 
 local function smart_case_header(opts)
     local flag = opts.toggle_smart_case_flag or "--smart-case"
-    return opts.cmd and opts.cmd:match(fzf.utils.lua_regex_escape(flag)) and "Disable smart case" or "Enable smart case"
+    return opts.cmd and opts.cmd:match(fzf.utils.lua_regex_escape(flag)) and "Disable smart case"
+        or "Enable smart case"
 end
 
 ---@module "fzf-lua"
 ---@type fzf-lua.Config
 local opts = {
-    -- Selection, prompt, pointer etc. follow the Neovim highlight groups (editor/theme.lua), so they update with the theme
+    -- Selection, prompt, pointer etc. follow the Neovim highlight groups (editor/theme.lua), so
+    -- they update with the theme
     fzf_colors = {
         ["fg"] = { "fg", "FzfLuaNormal" },
         ["bg"] = { "bg", "FzfLuaNormal" },
@@ -33,7 +40,13 @@ local opts = {
     keymap = { builtin = { ["<C-f>"] = "preview-page-down", ["<C-b>"] = "preview-page-up" } },
     grep = {
         rg_opts = "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 --hidden --glob=!.git -e",
-        actions = { ["ctrl-a"] = { fn = toggle_smart_case, desc = "toggle-flags", header = smart_case_header } },
+        actions = {
+            ["ctrl-a"] = {
+                fn = toggle_smart_case,
+                desc = "toggle-flags",
+                header = smart_case_header,
+            },
+        },
     },
 }
 
@@ -61,14 +74,18 @@ map("n", "<leader>d-", function()
     fzf.fzf_exec(dirs, {
         prompt = "Parent Directories> ",
         actions = {
-            default = function(selected) fzf.files({ cwd = selected[1] }) end,
+            default = function(selected)
+                fzf.files({ cwd = selected[1] })
+            end,
         },
     })
 end, { desc = "Select & Search Parent([-]) [D]irectories" })
 
 map("n", "<leader>di", function()
     vim.ui.input({ prompt = "Enter a directory: ", completion = "dir" }, function(input)
-        if not input then return end
+        if not input then
+            return
+        end
         local dir = vim.fs.normalize(input)
         local stat = vim.uv.fs_stat(dir)
         if stat and stat.type == "directory" then
@@ -84,7 +101,9 @@ map("n", "<leader>dc", function()
         prompt = "Directories> ",
         actions = {
             default = function(selected)
-                if selected[1] then vim.api.nvim_set_current_dir(selected[1]) end
+                if selected[1] then
+                    vim.api.nvim_set_current_dir(selected[1])
+                end
             end,
         },
     })
