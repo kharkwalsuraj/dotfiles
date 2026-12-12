@@ -43,8 +43,30 @@ vim.keymap.set("n", "<leader>e", function()
     end
 end, { desc = "Toggle file explorer" })
 
+local group = vim.api.nvim_create_augroup("UserOil", { clear = true })
+
+-- List only the focused directory, so visited and previewed ones don't pile up in the bufferline
+vim.api.nvim_create_autocmd({ "BufEnter", "BufLeave" }, {
+    group = group,
+    pattern = "oil://*",
+    callback = function(ev)
+        vim.bo[ev.buf].buflisted = ev.event == "BufEnter"
+    end,
+})
+
+-- A first load finishes after BufEnter and unlists the buffer again
+vim.api.nvim_create_autocmd("User", {
+    group = group,
+    pattern = "OilEnter",
+    callback = function(ev)
+        if ev.data.buf == vim.api.nvim_get_current_buf() then
+            vim.bo[ev.data.buf].buflisted = true
+        end
+    end,
+})
+
 vim.api.nvim_create_autocmd("VimResized", {
-    group = vim.api.nvim_create_augroup("UserOil", { clear = true }),
+    group = group,
     callback = function()
         for _, win in ipairs(vim.api.nvim_list_wins()) do
             if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "oil" then

@@ -11,6 +11,13 @@ end
 
 -- File icon backgrounds are built from these, so point them at the colors the theme gives the tabs
 require("bufferline").setup({
+    options = {
+        name_formatter = function(buf)
+            if vim.startswith(buf.path, "oil://") then
+                return "oil/" .. vim.fs.basename(vim.fs.dirname(buf.path))
+            end
+        end,
+    },
     highlights = {
         background = from("BufferLineBackground"),
         buffer_visible = from("BufferLineBufferVisible"),
