@@ -27,6 +27,17 @@ local modes = {
     t = { "TERMINAL", "Terminal" },
 }
 
+-- Every label is centered to the longest one, so the pill keeps one width in all modes
+local mode_width = 0
+for _, info in pairs(modes) do
+    mode_width = math.max(mode_width, #info[1])
+end
+
+local function center(text)
+    local pad = mode_width - #text
+    return (" "):rep(math.floor(pad / 2)) .. text .. (" "):rep(math.ceil(pad / 2))
+end
+
 local sym = {
     cap_left = "\u{e0b6}",
     cap_right = "\u{e0b4}",
@@ -85,7 +96,7 @@ local function mode_pill()
     local info = modes[mode] or modes[mode:sub(1, 1)] or { mode:upper(), "Normal" }
     local group = "StlMode" .. info[2]
     local pill = "%%#%s# %s %s%%#%sSep#%s%%#StlText#"
-    return pill:format(group, sym.nvim, info[1], group, sym.cap_right)
+    return pill:format(group, sym.nvim, center(info[1]), group, sym.cap_right)
 end
 
 local function git_section(buf)
