@@ -29,10 +29,14 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function()
         local win = ui2.wins.msg
         if win and vim.api.nvim_win_is_valid(win) then
-            vim.wo[win].winhighlight = "Normal:NormalFloat,NormalNC:Normal,FloatBorder:FloatBorder"
+            vim.wo[win].winhighlight = "Normal:MsgArea,FloatBorder:MsgArea"
         end
     end,
 })
+
+-- ui2 has no position option yet, so move the msg window after it places itself. The blank left
+-- and right border cells are padding, replacing the "winborder" outline
+local padding = { "", "", "", " ", "", "", "", " " }
 
 local ok, messages = pcall(require, "vim._core.ui2.messages")
 if ok and type(messages) == "table" then
@@ -41,12 +45,10 @@ if ok and type(messages) == "table" then
         messages.set_pos = function(target, focus)
             set_pos(target, focus)
             local win = ui2.wins.msg
+            local config = { relative = "editor", anchor = "NE", row = 1, border = padding }
+            config.col = vim.o.columns
             if (target == "msg" or target == nil) and win and vim.api.nvim_win_is_valid(win) then
-                pcall(
-                    vim.api.nvim_win_set_config,
-                    win,
-                    { relative = "editor", anchor = "NE", row = 1, col = vim.o.columns }
-                )
+                pcall(vim.api.nvim_win_set_config, win, config)
             end
         end
     end
