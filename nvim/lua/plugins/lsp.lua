@@ -46,7 +46,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map("<leader>cf", function()
             vim.lsp.buf.format({ async = true })
         end, "Format", { "n", "x" })
-        map("<leader>dl", vim.diagnostic.setloclist, "Diagnostics to loclist")
+        map("<leader>xd", vim.diagnostic.setloclist, "Diagnostics to loclist")
         map("<leader>ui", function()
             local opts = { bufnr = ev.buf }
             vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(opts), opts)

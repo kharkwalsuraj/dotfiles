@@ -52,21 +52,26 @@ local opts = {
 
 fzf.setup(opts)
 
-map("n", "<leader><leader>", fzf.buffers, { desc = "[ ] Search buffers" })
-map("n", "<leader>.", fzf.oldfiles, { desc = "[.] Search oldfiles (dot repeat)" })
-map("n", "<leader>sf", fzf.files, { desc = "[S]earch [F]iles" })
-map("n", "<leader>/", fzf.blines, { desc = "[/] Search words in the buffer" })
-map("n", "<leader>sg", fzf.live_grep, { desc = "[S]earch by Live rip[G]rep (current directory)" })
-map("n", "<leader>sj", fzf.jumps, { desc = "[S]earch [J]umplist" })
-map("n", "<leader>st", fzf.tabs, { desc = "[S]earch [T]abs" })
-map("n", "<leader>sh", fzf.command_history, { desc = "[S]earch Command [H]istory" })
-map("n", "<leader>sc", fzf.colorschemes, { desc = "[S]earch [C]olorschemes" })
-map("n", "<leader>ss", fzf.builtin, { desc = "[S]earch [S]earch (builtin)" })
-map("n", "<leader>sr", fzf.resume, { desc = "[S]earch [R]esume" })
-map("n", "<leader>gc", fzf.git_commits, { desc = "Search [G]it [C]ommits" })
-map("n", "<leader>gs", fzf.git_status, { desc = "Search [G]it [S]tatus" })
+map("n", "<leader><leader>", fzf.buffers, { desc = "Buffers" })
+map("n", "<leader>/", fzf.blines, { desc = "Search in buffer" })
+map("n", "<leader>ff", fzf.files, { desc = "Find files" })
+map("n", "<leader>fg", fzf.live_grep, { desc = "Live grep" })
+map("n", "<leader>fw", fzf.grep_cword, { desc = "Grep word under cursor" })
+map("x", "<leader>fw", fzf.grep_visual, { desc = "Grep selection" })
+map("n", "<leader>fb", fzf.buffers, { desc = "Buffers" })
+map("n", "<leader>fr", fzf.oldfiles, { desc = "Recent files" })
+map("n", "<leader>fR", fzf.resume, { desc = "Resume last picker" })
+map("n", "<leader>fh", fzf.helptags, { desc = "Help tags" })
+map("n", "<leader>fk", fzf.keymaps, { desc = "Keymaps" })
+map("n", "<leader>f:", fzf.command_history, { desc = "Command history" })
+map("n", "<leader>fj", fzf.jumps, { desc = "Jumplist" })
+map("n", "<leader>ft", fzf.tabs, { desc = "Tabs" })
+map("n", "<leader>fc", fzf.colorschemes, { desc = "Colorschemes" })
+map("n", "<leader>fa", fzf.builtin, { desc = "All pickers" })
+map("n", "<leader>gc", fzf.git_commits, { desc = "Git commits" })
+map("n", "<leader>gs", fzf.git_status, { desc = "Git status" })
 
-map("n", "<leader>d-", function()
+map("n", "<leader>fp", function()
     local dirs = {}
     for dir in vim.fs.parents(vim.uv.cwd() or vim.api.nvim_buf_get_name(0)) do
         dirs[#dirs + 1] = dir
@@ -79,9 +84,9 @@ map("n", "<leader>d-", function()
             end,
         },
     })
-end, { desc = "Select & Search Parent([-]) [D]irectories" })
+end, { desc = "Find in parent directory" })
 
-map("n", "<leader>di", function()
+map("n", "<leader>fd", function()
     vim.ui.input({ prompt = "Enter a directory: ", completion = "dir" }, function(input)
         if not input then
             return
@@ -94,9 +99,9 @@ map("n", "<leader>di", function()
             vim.notify("Invalid directory!", vim.log.levels.WARN)
         end
     end)
-end, { desc = "Search the [D]irectory of your [I]nput" })
+end, { desc = "Find in typed directory" })
 
-map("n", "<leader>dc", function()
+map("n", "<leader>cd", function()
     fzf.fzf_exec("fd --hidden --type d --exclude .git", {
         prompt = "Directories> ",
         actions = {
@@ -107,6 +112,6 @@ map("n", "<leader>dc", function()
             end,
         },
     })
-end, { desc = "Search and [C]hange CW[D]" })
+end, { desc = "Change working directory" })
 
 fzf.register_ui_select()
