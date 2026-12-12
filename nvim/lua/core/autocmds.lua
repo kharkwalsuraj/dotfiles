@@ -1,23 +1,13 @@
 local group = vim.api.nvim_create_augroup("UserConfig", { clear = true })
 local autocmd = vim.api.nvim_create_autocmd
 
-autocmd("TextYankPost", {
+autocmd({ "TextYankPost", "TextPutPost" }, {
     group = group,
     callback = function()
-        vim.hl.on_yank({ higroup = "IncSearch", timeout = 150 })
+        vim.hl.hl_op({ higroup = "IncSearch", timeout = 150 })
     end,
 })
 autocmd("VimResized", { group = group, command = "tabdo wincmd =" })
-
--- Pick up files changed outside Neovim
-autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
-    group = group,
-    callback = function()
-        if vim.o.buftype ~= "nofile" then
-            vim.cmd.checktime()
-        end
-    end,
-})
 
 -- Create missing parent directories on write
 autocmd("BufWritePre", {

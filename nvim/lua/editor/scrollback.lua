@@ -7,9 +7,10 @@
 return function(input_line, cursor_line, cursor_column)
     vim.opt.showmode = false
     vim.opt.laststatus = 0
+    vim.opt.cmdheight = 0
     vim.opt.ruler = false
     vim.o.clipboard = "unnamedplus"
-    vim.opt.scrollback = math.min(100000, math.max(1, input_line + cursor_line))
+    vim.opt.scrollback = 100000
 
     local term_buf = vim.api.nvim_create_buf(true, false)
     local term_io = vim.api.nvim_open_term(term_buf, {})
@@ -17,17 +18,16 @@ return function(input_line, cursor_line, cursor_column)
 
     vim.keymap.set("n", "q", "<cmd>q<cr>", { buffer = term_buf })
 
+    -- Restore kitty's view: input_line is the top screen line, the cursor is relative to it
     local function set_cursor()
-        local line = math.min(cursor_line, vim.api.nvim_buf_line_count(term_buf))
-        vim.api.nvim_feedkeys(input_line .. "ggzt", "n", true)
-        vim.api.nvim_feedkeys((line - 1) .. "j", "n", true)
-        vim.api.nvim_feedkeys("0", "n", true)
-        vim.api.nvim_feedkeys((cursor_column - 1) .. "l", "n", true)
+        local top = math.max(input_line, 1)
+        vim.fn.winrestview({ topline = top, lnum = top + math.max(cursor_line, 1) - 1 })
+        vim.cmd("normal! " .. math.max(cursor_column, 1) .. "|")
     end
 
     vim.api.nvim_create_autocmd("ModeChanged", {
         group = group,
-        buffer = term_buf,
+        buf = term_buf,
         callback = function()
             if vim.fn.mode() == "t" then
                 vim.cmd.stopinsert()
@@ -48,9 +48,10 @@ return function(input_line, cursor_line, cursor_column)
                 vim.api.nvim_chan_send(term_io, line)
             end
 
-            vim.api.nvim_win_set_buf(0, term_buf)
+            vim.api.nvim_win_set_buf(vim.fn.win_getid(), term_buf)
             vim.api.nvim_buf_delete(args.buf, { force = true })
-            vim.schedule(set_cursor)
+            -- The terminal buffer fills asynchronously, so wait before moving the cursor
+            vim.defer_fn(set_cursor, 100)
         end,
     })
 end

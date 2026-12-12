@@ -26,10 +26,6 @@
       "rev": "166c03131e6a3528f692dd89f37668d991f17baa",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
-    "mini.clue": {
-      "rev": "7e27c1661b3d562e780ab06c996a3934034f5859",
-      "src": "https://github.com/nvim-mini/mini.clue"
-    },
     "mini.icons": {
       "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
       "src": "https://github.com/nvim-mini/mini.icons"

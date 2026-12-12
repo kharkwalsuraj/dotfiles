@@ -80,24 +80,12 @@ local function file_icon(name, buf)
     return ("%%#%s#%s %%#StlText#"):format(custom, icon)
 end
 
--- Labels hug the icon and are padded to the width of the longest one, so the right side never
--- shifts when the mode changes
-local mode_width = 0
-for _, info in pairs(modes) do
-    mode_width = math.max(mode_width, #info[1])
-end
-
 local function mode_pill()
     local mode = vim.api.nvim_get_mode().mode
     local info = modes[mode] or modes[mode:sub(1, 1)] or { mode:upper(), "Normal" }
     local group = "StlMode" .. info[2]
-    return ("%%#%s# %s %s %%#%sSep#%s%%#StlText#"):format(
-        group,
-        sym.nvim,
-        ("%-" .. mode_width .. "s"):format(info[1]),
-        group,
-        sym.cap_right
-    )
+    local pill = "%%#%s# %s %s%%#%sSep#%s%%#StlText#"
+    return pill:format(group, sym.nvim, info[1], group, sym.cap_right)
 end
 
 local function git_section(buf)
@@ -192,7 +180,7 @@ end
 -- NvChad-style boxes: an icon on a colored cap, followed by plain text
 local function cwd_section()
     local name = vim.fn.fnamemodify(vim.uv.cwd() or vim.fn.getcwd(), ":t")
-    return ("%%#StlCwdSep#%s%%#StlCwd# %s  %%#StlText# %s  "):format(
+    return ("%%#StlCwdSep#%s%%#StlCwd#%s %%#StlText# %s  "):format(
         sym.cap_left,
         sym.folder,
         escape(name ~= "" and name or "/")
@@ -200,7 +188,7 @@ local function cwd_section()
 end
 
 local function position_section()
-    return ("%%#StlPosSep#%s%%#StlPos# %s  %%#StlText# %%P "):format(sym.cap_left, sym.position)
+    return ("%%#StlPosSep#%s%%#StlPos#%s %%#StlText# %%P "):format(sym.cap_left, sym.position)
 end
 
 function M.render()

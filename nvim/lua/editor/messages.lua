@@ -1,11 +1,12 @@
 -- Message routing through ui2 (experimental, 0.12+)
 local ui2 = require("vim._core.ui2")
 
+vim.opt.messagesopt:append({ "timeout:1000", "maxheight:50" })
+
 ui2.enable({
-    enable = true,
     msg = {
-        target = "msg",
         targets = {
+            default = "msg",
             list_cmd = "pager",
             shell_cmd = "pager",
             shell_out = "pager",
@@ -16,9 +17,8 @@ ui2.enable({
             wildlist = "cmd",
             confirm = "cmd",
         },
-        cmd = { height = 0.5 },
         dialog = { height = 0.5 },
-        msg = { height = 0.3, timeout = 1000 },
+        msg = { height = 0.3 },
         pager = { height = 0.7 },
     },
 })
@@ -38,8 +38,8 @@ local ok, messages = pcall(require, "vim._core.ui2.messages")
 if ok and type(messages) == "table" then
     local set_pos = messages.set_pos
     if type(set_pos) == "function" then
-        messages.set_pos = function(target)
-            set_pos(target)
+        messages.set_pos = function(target, focus)
+            set_pos(target, focus)
             local win = ui2.wins.msg
             if (target == "msg" or target == nil) and win and vim.api.nvim_win_is_valid(win) then
                 pcall(

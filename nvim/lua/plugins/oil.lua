@@ -1,3 +1,6 @@
+-- oil replaces the builtin directory browser
+vim.g.loaded_nvim_dir_plugin = 1
+
 vim.pack.add({ "https://github.com/stevearc/oil.nvim" }, { confirm = false })
 
 local oil = require("oil")
@@ -12,7 +15,7 @@ local opts = {
     keymaps = {
         ["q"] = "actions.close",
         ["<C-p>"] = "actions.preview",
-        ["<C-v>"] = { "actions.select", opts = { vertical = true } },
+        ["<A-v>"] = { "actions.select", opts = { vertical = true } },
         ["<C-x>"] = { "actions.select", opts = { horizontal = true } },
         ["<C-s>"] = false,
         ["<C-h>"] = false,
@@ -23,10 +26,11 @@ local opts = {
 
 oil.setup(opts)
 
+-- The native preview split has no size option, so the explorer is resized after it opens
 local explorer_width = 0.35
 
 local function resize_explorer(win)
-    vim.api.nvim_win_set_width(win, math.floor(vim.o.columns * explorer_width))
+    vim.api.nvim_win_resize(win, math.floor(vim.o.columns * explorer_width), -1)
 end
 
 vim.keymap.set("n", "<leader>e", function()

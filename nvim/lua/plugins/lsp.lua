@@ -8,7 +8,11 @@ vim.diagnostic.config({
     severity_sort = true,
     virtual_text = { spacing = 2, prefix = "●" },
     float = { source = true },
-    jump = { float = true },
+    jump = {
+        on_jump = function(_, buf)
+            vim.diagnostic.open_float({ bufnr = buf, scope = "cursor", focus = false })
+        end,
+    },
     signs = {
         text = {
             [severity.ERROR] = "\u{f015a}",
@@ -36,15 +40,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         map("gd", vim.lsp.buf.definition, "Definition")
         map("gD", vim.lsp.buf.declaration, "Declaration")
-        map("<leader>ca", vim.lsp.buf.code_action, "Code action", { "n", "x" })
-        map("<leader>cr", vim.lsp.buf.rename, "Rename")
         map("<leader>co", function()
             vim.lsp.buf.code_action(organize)
         end, "Organize imports")
         map("<leader>cf", function()
             vim.lsp.buf.format({ async = true })
         end, "Format", { "n", "x" })
-        map("<leader>df", vim.diagnostic.open_float, "Diagnostic float")
         map("<leader>dl", vim.diagnostic.setloclist, "Diagnostics to loclist")
         map("<leader>ui", function()
             local opts = { bufnr = ev.buf }

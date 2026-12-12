@@ -3,7 +3,8 @@ local map = vim.keymap.set
 
 map("i", "jk", "<Esc>", { desc = "Exit insert mode" })
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>write<cr><Esc>", { desc = "Save" })
-map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
+local cursors = "call nvim_buf_clear_namespace(0, nvim_create_namespace('nvim.multicursor'), 0, -1)"
+map("n", "<Esc>", "<cmd>nohlsearch<bar>" .. cursors .. "<cr>", { desc = "Clear all" })
 
 -- Quit
 map("n", "<leader>q", "<cmd>quit<cr>", { desc = "Quit window" })
@@ -67,8 +68,6 @@ local function loclist_open()
     return vim.fn.getloclist(0, { winid = 0 }).winid ~= 0
 end
 
-map("n", "]q", "<cmd>cnext<cr>", { desc = "Next quickfix" })
-map("n", "[q", "<cmd>cprevious<cr>", { desc = "Previous quickfix" })
 map("n", "<leader>xq", toggle_list(quickfix_open, "copen", "cclose"), { desc = "Toggle quickfix" })
 map(
     "n",
