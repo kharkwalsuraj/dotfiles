@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+mkdir -p "$config"
+
+ln -sfn "$repo/nvim" "$config/nvim"
+ln -sfn "$repo/git" "$config/git"
+ln -sfn "$repo/kitty" "$config/kitty"
+ln -sfn "$repo/fish" "$config/fish"
