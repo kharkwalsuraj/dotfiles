@@ -24,6 +24,7 @@ if status is-interactive
     end
 
     if type -q fzf
+        set -gx FZF_CTRL_R_OPTS '--layout=reverse'
         fzf --fish | source
     end
 
