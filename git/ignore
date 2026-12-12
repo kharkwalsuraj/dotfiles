@@ -8,3 +8,24 @@ settings.local.json
 
 # Agent plans
 .agents/plans/
+
+# Editor swap and backup files
+*.swp
+*.swo
+*~
+
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Caches and local environments
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.direnv/
