@@ -53,10 +53,6 @@
     "tokyonight.nvim": {
       "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
       "src": "https://github.com/folke/tokyonight.nvim"
-    },
-    "vim-kitty-navigator": {
-      "rev": "c40c7d6181fa44fade771980952c60c1d89c28ea",
-      "src": "https://github.com/knubie/vim-kitty-navigator"
     }
   }
 }
