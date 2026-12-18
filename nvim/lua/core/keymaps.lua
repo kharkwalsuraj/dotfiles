@@ -21,7 +21,6 @@ map("n", "<C-d>", "<C-d>zz", { desc = "Half page down" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Half page up" })
 map("n", "n", "'Nn'[v:searchforward] . 'zzzv'", { expr = true, desc = "Next match" })
 map("n", "N", "'nN'[v:searchforward] . 'zzzv'", { expr = true, desc = "Previous match" })
-map("n", "p", "'nN'[v:searchforward] . 'zzzv'", { expr = true, desc = "Previous match" })
 
 -- Errors and warnings; ]d and [d (builtin) cover all diagnostics
 local jump = vim.diagnostic.jump
