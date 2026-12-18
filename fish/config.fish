@@ -3,6 +3,7 @@
 set -gx EDITOR nvim
 set -gx MANPAGER "nvim +Man! +'set nocursorcolumn scrolloff=999'"
 set -gx LESSHISTFILE -
+set -gx SUDO_EDITOR nvim
 
 set -q XDG_CACHE_HOME || set -gx XDG_CACHE_HOME "$HOME/.cache"
 set -q XDG_CONFIG_HOME || set -gx XDG_CONFIG_HOME "$HOME/.config"
