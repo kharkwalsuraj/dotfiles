@@ -25,6 +25,13 @@ return function(input_line, cursor_line, cursor_column)
         vim.cmd("normal! " .. math.max(cursor_column, 1) .. "|")
     end
 
+    vim.g.clipboard = {
+        name = "dms",
+        copy = { ["+"] = { "dms", "cl", "copy" }, ["*"] = { "dms", "cl", "copy" } },
+        paste = { ["+"] = { "dms", "cl", "paste" }, ["*"] = { "dms", "cl", "paste" } },
+        cache_enabled = 0,
+    }
+
     vim.api.nvim_create_autocmd("ModeChanged", {
         group = group,
         buf = term_buf,
