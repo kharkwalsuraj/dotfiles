@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Script to download the fonts used in the fontconfig
+set -euo pipefail
+
+font_dir="${FONT_DIR:-$HOME/.local/share/fonts}"
+gf="https://raw.githubusercontent.com/google/fonts/main/ofl"
+nf="https://github.com/ryanoasis/nerd-fonts/releases/latest/download"
+
+for cmd in curl tar fc-cache; do
+  command -v "$cmd" >/dev/null || { echo "missing: $cmd" >&2; exit 1; }
+done
+
+fetch() { echo "  -> $2"; curl -fsSL "$1" -o "$2"; }
+
+mkdir -p "$font_dir"/{google-sans-flex,roboto-serif,ibm-plex-mono,blexmono-nerd-font}
+
+# Sans: Google Sans Flex (variable)
+fetch "$gf/googlesansflex/GoogleSansFlex%5BROND%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf" \
+      "$font_dir/google-sans-flex/GoogleSansFlex-Variable.ttf"
+
+# Serif: Roboto Serif (variable, upright + italic)
+fetch "$gf/robotoserif/RobotoSerif%5BGRAD%2Copsz%2Cwdth%2Cwght%5D.ttf" \
+      "$font_dir/roboto-serif/RobotoSerif-Variable.ttf"
+fetch "$gf/robotoserif/RobotoSerif-Italic%5BGRAD%2Copsz%2Cwdth%2Cwght%5D.ttf" \
+      "$font_dir/roboto-serif/RobotoSerif-Italic-Variable.ttf"
+
+# Mono: IBM Plex Mono
+for w in Thin ExtraLight Light Regular Medium SemiBold Bold; do
+  if [ "$w" = Regular ]; then i=Italic; else i="${w}Italic"; fi
+  for s in "$w" "$i"; do
+    fetch "$gf/ibmplexmono/IBMPlexMono-$s.ttf" "$font_dir/ibm-plex-mono/IBMPlexMono-$s.ttf"
+  done
+done
+
+# Nerd icons: BlexMono Nerd Font Mono
+echo "  -> BlexMono Nerd Font Mono"
+curl -fsSL "$nf/IBMPlexMono.tar.xz" | tar -xJ --wildcards -C "$font_dir/blexmono-nerd-font" \
+  'BlexMonoNerdFontMono-*.ttf'
+
+fc-cache -f "$font_dir"
+echo "Done"
