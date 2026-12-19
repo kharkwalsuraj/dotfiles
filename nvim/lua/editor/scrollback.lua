@@ -5,16 +5,24 @@
 ---@param cursor_line integer
 ---@param cursor_column integer
 return function(input_line, cursor_line, cursor_column)
+    local copy_cmd  = { "dms", "cl", "copy" }
+    local paste_cmd  = { "dms", "cl", "paste" }
+    local term_buf = vim.api.nvim_create_buf(true, false)
+    local term_io = vim.api.nvim_open_term(term_buf, {})
+    local group = vim.api.nvim_create_augroup("UserKittyScrollback", {})
+
+    vim.opt.termguicolors = true
     vim.opt.showmode = false
     vim.opt.laststatus = 0
     vim.opt.cmdheight = 0
     vim.opt.ruler = false
-    vim.o.clipboard = "unnamedplus"
     vim.opt.scrollback = 100000
-
-    local term_buf = vim.api.nvim_create_buf(true, false)
-    local term_io = vim.api.nvim_open_term(term_buf, {})
-    local group = vim.api.nvim_create_augroup("UserKittyScrollback", {})
+    vim.o.clipboard = "unnamedplus"
+    vim.g.clipboard = {
+        copy = { ["+"] = copy_cmd, ["*"] = copy_cmd },
+        paste = { ["+"] = paste_cmd, ["*"] = paste_cmd  },
+        cache_enabled = 0,
+    }
 
     vim.keymap.set("n", "q", "<cmd>q<cr>", { buffer = term_buf })
 
@@ -24,13 +32,6 @@ return function(input_line, cursor_line, cursor_column)
         vim.fn.winrestview({ topline = top, lnum = top + math.max(cursor_line, 1) - 1 })
         vim.cmd("normal! " .. math.max(cursor_column, 1) .. "|")
     end
-
-    vim.g.clipboard = {
-        name = "dms",
-        copy = { ["+"] = { "dms", "cl", "copy" }, ["*"] = { "dms", "cl", "copy" } },
-        paste = { ["+"] = { "dms", "cl", "paste" }, ["*"] = { "dms", "cl", "paste" } },
-        cache_enabled = 0,
-    }
 
     vim.api.nvim_create_autocmd("ModeChanged", {
         group = group,

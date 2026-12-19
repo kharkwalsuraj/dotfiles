@@ -30,6 +30,7 @@ autocmd("BufWritePre", {
     end,
 })
 
+-- TODO: it open the cursor at same position but has some issues
 -- Reopen a file at the last cursor position
 autocmd("BufReadPost", {
     group = group,
