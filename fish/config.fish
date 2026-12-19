@@ -1,7 +1,8 @@
 # Environment
 
 set -gx EDITOR nvim
-set -gx MANPAGER "nvim +Man! +'set nocursorcolumn scrolloff=999'"
+# TODO: disable unwanted plugins
+set -gx MANPAGER 'nvim +Man!'
 set -gx LESSHISTFILE -
 set -gx SUDO_EDITOR nvim
 

@@ -24,14 +24,6 @@ fetch "$gf/robotoserif/RobotoSerif%5BGRAD%2Copsz%2Cwdth%2Cwght%5D.ttf" \
 fetch "$gf/robotoserif/RobotoSerif-Italic%5BGRAD%2Copsz%2Cwdth%2Cwght%5D.ttf" \
       "$font_dir/roboto-serif/RobotoSerif-Italic-Variable.ttf"
 
-# Mono: IBM Plex Mono
-for w in Thin ExtraLight Light Regular Medium SemiBold Bold; do
-  if [ "$w" = Regular ]; then i=Italic; else i="${w}Italic"; fi
-  for s in "$w" "$i"; do
-    fetch "$gf/ibmplexmono/IBMPlexMono-$s.ttf" "$font_dir/ibm-plex-mono/IBMPlexMono-$s.ttf"
-  done
-done
-
 # Nerd icons: BlexMono Nerd Font Mono
 echo "  -> BlexMono Nerd Font Mono"
 curl -fsSL "$nf/IBMPlexMono.tar.xz" | tar -xJ --wildcards -C "$font_dir/blexmono-nerd-font" \
