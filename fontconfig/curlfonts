@@ -1,33 +1,121 @@
 #!/usr/bin/env bash
-# Script to download the fonts used in the fontconfig
-set -euo pipefail
+set -uo pipefail
 
-font_dir="${FONT_DIR:-$HOME/.local/share/fonts}"
-gf="https://raw.githubusercontent.com/google/fonts/main/ofl"
-nf="https://github.com/ryanoasis/nerd-fonts/releases/latest/download"
+FONTS_DIR="$HOME/.local/share/fonts"
+REQUIRED_TOOLS=(curl tar xz fc-cache)
+GOOGLE_FONTS_URL="https://github.com/google/fonts/raw/main/ofl"
+NERD_FONTS_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download"
 
-for cmd in curl tar fc-cache; do
-  command -v "$cmd" >/dev/null || { echo "missing: $cmd" >&2; exit 1; }
-done
+if [[ -t 1 ]]; then
+    BOLD=$'\e[1m'
+    RED=$'\e[31m'
+    GREEN=$'\e[32m'
+    YELLOW=$'\e[33m'
+    CYAN=$'\e[36m'
+    RESET=$'\e[0m'
+else
+    BOLD="" RED="" GREEN="" YELLOW="" CYAN="" RESET=""
+fi
 
-fetch() { echo "  -> $2"; curl -fsSL "$1" -o "$2"; }
+TEMP_DIR="$(mktemp -d)"
+failed_fonts=()
 
-mkdir -p "$font_dir"/{google-sans-flex,roboto-serif,ibm-plex-mono,blexmono-nerd-font}
+trap 'rm -rf "$TEMP_DIR"' EXIT
+trap 'exit 130' INT TERM
 
-# Sans: Google Sans Flex (variable)
-fetch "$gf/googlesansflex/GoogleSansFlex%5BROND%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf" \
-      "$font_dir/google-sans-flex/GoogleSansFlex-Variable.ttf"
+check_required_tools() {
+    local missing_tools=()
+    local tool
+    for tool in "${REQUIRED_TOOLS[@]}"; do
+        command -v "$tool" > /dev/null || missing_tools+=("$tool")
+    done
+    if (( ${#missing_tools[@]} > 0 )); then
+        echo "${RED}Missing required tools: ${missing_tools[*]}${RESET}"
+        echo "Install them and run this script again."
+        exit 1
+    fi
+}
 
-# Serif: Roboto Serif (variable, upright + italic)
-fetch "$gf/robotoserif/RobotoSerif%5BGRAD%2Copsz%2Cwdth%2Cwght%5D.ttf" \
-      "$font_dir/roboto-serif/RobotoSerif-Variable.ttf"
-fetch "$gf/robotoserif/RobotoSerif-Italic%5BGRAD%2Copsz%2Cwdth%2Cwght%5D.ttf" \
-      "$font_dir/roboto-serif/RobotoSerif-Italic-Variable.ttf"
+record_failure() {
+    echo "    ${RED}FAILED: $1${RESET}"
+    failed_fonts+=("$1")
+}
 
-# Nerd icons: BlexMono Nerd Font Mono
-echo "  -> BlexMono Nerd Font Mono"
-curl -fsSL "$nf/IBMPlexMono.tar.xz" | tar -xJ --wildcards -C "$font_dir/blexmono-nerd-font" \
-  'BlexMonoNerdFontMono-*.ttf'
+download_font() {
+    local name="$1"
+    local url="$2"
+    local file_name="${url##*/}"
+    local staging_dir="$TEMP_DIR/$name"
+    local target_dir="$FONTS_DIR/$name"
 
-fc-cache -f "$font_dir"
-echo "Done"
+    echo "${BOLD}${CYAN}==> $name${RESET}"
+    mkdir -p "$staging_dir"
+
+    echo "    Downloading $file_name"
+    # GitHub only accepts the [axes] in file names percent-encoded
+    url="${url//[/%5B}"
+    url="${url//]/%5D}"
+    if ! curl --fail --location --progress-bar --output "$staging_dir/$file_name" "$url"; then
+        record_failure "$name"
+        return 1
+    fi
+
+    if [[ "$file_name" == *.tar.xz ]]; then
+        # The archive is named after IBM Plex Mono, but the patched files use the font name as their prefix
+        if ! tar -xf "$staging_dir/$file_name" -C "$staging_dir" --wildcards "$name-*.ttf"; then
+            record_failure "$name"
+            return 1
+        fi
+        rm -f "$staging_dir/$file_name"
+    fi
+
+    rm -rf "$target_dir"
+    mkdir -p "$target_dir"
+    cp -f "$staging_dir"/*.ttf "$target_dir"
+    echo "    ${GREEN}Installed to $target_dir${RESET}"
+}
+
+echo "${BOLD}This script downloads fonts into $FONTS_DIR using curl.${RESET}"
+echo "Fonts: Google Sans Flex (sans), BlexMono Nerd Font Mono (mono), Noto Sans (many scripts, incl. Hindi and CJK), Noto Serif (Latin and Devanagari), Noto Color Emoji."
+echo "Checking required tools: ${REQUIRED_TOOLS[*]}"
+check_required_tools
+echo "${GREEN}All required tools found.${RESET}"
+echo
+read -r -p "${YELLOW}Press Enter to proceed or Ctrl+C to abort...${RESET} "
+
+download_font "GoogleSansFlex" "$GOOGLE_FONTS_URL/googlesansflex/GoogleSansFlex[ROND,opsz,slnt,wdth,wght].ttf"
+download_font "BlexMonoNerdFontMono" "$NERD_FONTS_URL/IBMPlexMono.tar.xz"
+
+download_font "NotoSans" "$GOOGLE_FONTS_URL/notosans/NotoSans[wdth,wght].ttf"
+download_font "NotoSansDevanagari" "$GOOGLE_FONTS_URL/notosansdevanagari/NotoSansDevanagari[wdth,wght].ttf"
+download_font "NotoSansArabic" "$GOOGLE_FONTS_URL/notosansarabic/NotoSansArabic[wdth,wght].ttf"
+download_font "NotoSansBengali" "$GOOGLE_FONTS_URL/notosansbengali/NotoSansBengali[wdth,wght].ttf"
+download_font "NotoSansGurmukhi" "$GOOGLE_FONTS_URL/notosansgurmukhi/NotoSansGurmukhi[wdth,wght].ttf"
+download_font "NotoSansGujarati" "$GOOGLE_FONTS_URL/notosansgujarati/NotoSansGujarati[wdth,wght].ttf"
+download_font "NotoSansTamil" "$GOOGLE_FONTS_URL/notosanstamil/NotoSansTamil[wdth,wght].ttf"
+download_font "NotoSansTelugu" "$GOOGLE_FONTS_URL/notosanstelugu/NotoSansTelugu[wdth,wght].ttf"
+download_font "NotoSansKannada" "$GOOGLE_FONTS_URL/notosanskannada/NotoSansKannada[wdth,wght].ttf"
+download_font "NotoSansMalayalam" "$GOOGLE_FONTS_URL/notosansmalayalam/NotoSansMalayalam[wdth,wght].ttf"
+download_font "NotoSansHebrew" "$GOOGLE_FONTS_URL/notosanshebrew/NotoSansHebrew[wdth,wght].ttf"
+download_font "NotoSansThai" "$GOOGLE_FONTS_URL/notosansthai/NotoSansThai[wdth,wght].ttf"
+download_font "NotoSansGeorgian" "$GOOGLE_FONTS_URL/notosansgeorgian/NotoSansGeorgian[wdth,wght].ttf"
+download_font "NotoSansArmenian" "$GOOGLE_FONTS_URL/notosansarmenian/NotoSansArmenian[wdth,wght].ttf"
+download_font "NotoSansJP" "$GOOGLE_FONTS_URL/notosansjp/NotoSansJP[wght].ttf"
+download_font "NotoSansKR" "$GOOGLE_FONTS_URL/notosanskr/NotoSansKR[wght].ttf"
+download_font "NotoSansSC" "$GOOGLE_FONTS_URL/notosanssc/NotoSansSC[wght].ttf"
+download_font "NotoSansTC" "$GOOGLE_FONTS_URL/notosanstc/NotoSansTC[wght].ttf"
+
+download_font "NotoSerif" "$GOOGLE_FONTS_URL/notoserif/NotoSerif[wdth,wght].ttf"
+download_font "NotoSerifDevanagari" "$GOOGLE_FONTS_URL/notoserifdevanagari/NotoSerifDevanagari[wdth,wght].ttf"
+
+download_font "NotoColorEmoji" "$GOOGLE_FONTS_URL/notocoloremoji/NotoColorEmoji-Regular.ttf"
+
+echo "${BOLD}${CYAN}==> Refreshing font cache${RESET}"
+fc-cache -f "$FONTS_DIR"
+
+echo
+if (( ${#failed_fonts[@]} > 0 )); then
+    echo "${YELLOW}Done, but these fonts failed to download:${RESET} ${RED}${failed_fonts[*]}${RESET}"
+    exit 1
+fi
+echo "${GREEN}Done. All fonts installed.${RESET}"
