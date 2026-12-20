@@ -7,14 +7,13 @@ GOOGLE_FONTS_URL="https://github.com/google/fonts/raw/main/ofl"
 NERD_FONTS_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download"
 
 if [[ -t 1 ]]; then
-    BOLD=$'\e[1m'
     RED=$'\e[31m'
     GREEN=$'\e[32m'
     YELLOW=$'\e[33m'
     CYAN=$'\e[36m'
     RESET=$'\e[0m'
 else
-    BOLD="" RED="" GREEN="" YELLOW="" CYAN="" RESET=""
+    RED="" GREEN="" YELLOW="" CYAN="" RESET=""
 fi
 
 TEMP_DIR="$(mktemp -d)"
@@ -23,6 +22,11 @@ failed_fonts=()
 trap 'rm -rf "$TEMP_DIR"' EXIT
 trap 'exit 130' INT TERM
 
+log_info() { echo "${CYAN}[Info]${RESET}  $*"; }
+log_ok() { echo "${GREEN}[ OK ]${RESET}  $*"; }
+log_warn() { echo "${YELLOW}[Warn]${RESET}  $*"; }
+log_error() { echo "${RED}[Error]${RESET} $*"; }
+
 check_required_tools() {
     local missing_tools=()
     local tool
@@ -30,14 +34,14 @@ check_required_tools() {
         command -v "$tool" > /dev/null || missing_tools+=("$tool")
     done
     if (( ${#missing_tools[@]} > 0 )); then
-        echo "${RED}Missing required tools: ${missing_tools[*]}${RESET}"
-        echo "Install them and run this script again."
+        log_error "Missing required tools: ${missing_tools[*]}"
+        log_info "Install them and run this script again."
         exit 1
     fi
 }
 
 record_failure() {
-    echo "    ${RED}FAILED: $1${RESET}"
+    log_error "Failed to install $1"
     failed_fonts+=("$1")
 }
 
@@ -48,14 +52,14 @@ download_font() {
     local staging_dir="$TEMP_DIR/$name"
     local target_dir="$FONTS_DIR/$name"
 
-    echo "${BOLD}${CYAN}==> $name${RESET}"
+    log_info "Downloading $name"
     mkdir -p "$staging_dir"
 
-    echo "    Downloading $file_name"
     # GitHub only accepts the [axes] in file names percent-encoded
     url="${url//[/%5B}"
     url="${url//]/%5D}"
-    if ! curl --fail --location --progress-bar --output "$staging_dir/$file_name" "$url"; then
+
+    if ! curl --fail --location --retry 2 --progress-bar --output "$staging_dir/$file_name" "$url"; then
         record_failure "$name"
         return 1
     fi
@@ -71,17 +75,20 @@ download_font() {
 
     rm -rf "$target_dir"
     mkdir -p "$target_dir"
-    cp -f "$staging_dir"/*.ttf "$target_dir"
-    echo "    ${GREEN}Installed to $target_dir${RESET}"
+    if ! cp -f "$staging_dir"/*.ttf "$target_dir"; then
+        record_failure "$name"
+        return 1
+    fi
+    log_ok "Installed $name to $target_dir"
 }
 
-echo "${BOLD}This script downloads fonts into $FONTS_DIR using curl.${RESET}"
-echo "Fonts: Google Sans Flex (sans), BlexMono Nerd Font Mono (mono), Noto Sans (many scripts, incl. Hindi and CJK), Noto Serif (Latin and Devanagari), Noto Color Emoji."
-echo "Checking required tools: ${REQUIRED_TOOLS[*]}"
+log_info "This script downloads fonts into $FONTS_DIR using curl."
+log_info "Fonts: Google Sans Flex (sans), BlexMono Nerd Font Mono (mono), Noto Sans (many scripts, incl. Hindi and CJK), Noto Serif (Latin and Devanagari), Noto Color Emoji."
+log_info "Checking required tools: ${REQUIRED_TOOLS[*]}"
 check_required_tools
-echo "${GREEN}All required tools found.${RESET}"
+log_ok "All required tools found."
+read -r -p "${YELLOW}[Warn]${RESET}  Press Enter to proceed or Ctrl+C to abort... "
 echo
-read -r -p "${YELLOW}Press Enter to proceed or Ctrl+C to abort...${RESET} "
 
 download_font "GoogleSansFlex" "$GOOGLE_FONTS_URL/googlesansflex/GoogleSansFlex[ROND,opsz,slnt,wdth,wght].ttf"
 download_font "BlexMonoNerdFontMono" "$NERD_FONTS_URL/IBMPlexMono.tar.xz"
@@ -110,12 +117,12 @@ download_font "NotoSerifDevanagari" "$GOOGLE_FONTS_URL/notoserifdevanagari/NotoS
 
 download_font "NotoColorEmoji" "$GOOGLE_FONTS_URL/notocoloremoji/NotoColorEmoji-Regular.ttf"
 
-echo "${BOLD}${CYAN}==> Refreshing font cache${RESET}"
+echo
+log_info "Refreshing font cache"
 fc-cache -f "$FONTS_DIR"
 
-echo
 if (( ${#failed_fonts[@]} > 0 )); then
-    echo "${YELLOW}Done, but these fonts failed to download:${RESET} ${RED}${failed_fonts[*]}${RESET}"
+    log_warn "Done, but these fonts failed: ${failed_fonts[*]}"
     exit 1
 fi
-echo "${GREEN}Done. All fonts installed.${RESET}"
+log_ok "Done. All fonts installed."
