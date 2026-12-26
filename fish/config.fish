@@ -1,7 +1,6 @@
 # Environment
 
 set -gx EDITOR nvim
-# TODO: disable unwanted plugins
 set -gx MANPAGER 'nvim +Man!'
 set -gx LESSHISTFILE -
 set -gx SUDO_EDITOR nvim

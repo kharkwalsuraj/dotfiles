@@ -5,6 +5,7 @@
 ---@param cursor_line integer
 ---@param cursor_column integer
 return function(input_line, cursor_line, cursor_column)
+    -- Only overide if you use some niche clipboard like me
     local copy_cmd  = { "dms", "cl", "copy" }
     local paste_cmd  = { "dms", "cl", "paste" }
     local term_buf = vim.api.nvim_create_buf(true, false)
