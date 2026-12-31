@@ -1,8 +1,9 @@
 import os
+import sys
 import time
 
 from kitty.boss import get_boss
-from kitty.fast_data_types import Screen, add_timer, get_options, wcswidth
+from kitty.fast_data_types import Screen, add_timer, get_options, remove_timer, wcswidth
 from kitty.utils import color_as_int
 
 from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb
@@ -229,7 +230,10 @@ def redraw_tab_bars(timer_id):
 
 
 # Keeps the uptime current while nothing else is redrawing the bar
-add_timer(redraw_tab_bars, 60, True)
+# This file runs again on config reload, so the id is kept on sys to replace the old timer
+if hasattr(sys, "tab_bar_timer"):
+    remove_timer(sys.tab_bar_timer)
+sys.tab_bar_timer = add_timer(redraw_tab_bars, 60, True)
 
 
 def draw_tab(
