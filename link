@@ -6,17 +6,19 @@ config="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 mkdir -p "$config"
 
-rm -rf "$config/nvim"
-ln -sfn "$repo/nvim" "$config/nvim"
+stamp="$(date +%Y%m%d-%H%M%S)"
 
-rm -rf "$config/git"
-ln -sfn "$repo/git" "$config/git"
+for name in nvim git kitty fish fontconfig; do
+    source="$repo/$name"
+    target="$config/$name"
 
-rm -rf "$config/kitty"
-ln -sfn "$repo/kitty" "$config/kitty"
+    # Already points at the repo
+    [[ "$target" -ef "$source" ]] && continue
 
-rm -rf "$config/fish"
-ln -sfn "$repo/fish" "$config/fish"
+    if [[ -e "$target" || -L "$target" ]]; then
+        mv -- "$target" "$target.bak-$stamp"
+        echo "Backed up $target to $target.bak-$stamp"
+    fi
 
-rm -rf "$config/fontconfig"
-ln -sfn "$repo/fontconfig" "$config/fontconfig"
+    ln -s -- "$source" "$target"
+done
