@@ -119,7 +119,10 @@ download_font "NotoColorEmoji" "$GOOGLE_FONTS_URL/notocoloremoji/NotoColorEmoji-
 
 echo
 log_info "Refreshing font cache"
-fc-cache -f "$FONTS_DIR"
+if ! fc-cache -f "$FONTS_DIR"; then
+    log_error "Failed to refresh the font cache"
+    exit 1
+fi
 
 if ((${#failed_fonts[@]} > 0)); then
     log_warn "Done, but these fonts failed: ${failed_fonts[*]}"
