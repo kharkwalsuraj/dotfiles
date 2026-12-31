@@ -5,6 +5,10 @@ return function(INPUT_LINE_NUMBER, CURSOR_LINE, CURSOR_COLUMN)
     vim.opt.laststatus = 0
     vim.opt.ruler = false
     require("clipboard")
+    -- Plugins are skipped here, so load only the colorscheme
+    if pcall(vim.cmd.packadd, "base46") then
+        pcall(require, "theme")
+    end
 
     local term_buf = vim.api.nvim_create_buf(true, false)
     local term_io = vim.api.nvim_open_term(term_buf, {})
