@@ -2,7 +2,7 @@
 vim.loader.enable()
 
 -- Order matters
-require 'settings';
-require 'keymaps'
-require 'autocmds'
-require 'kitty_statusline'
+require("settings")
+require("keymaps")
+require("autocmds")
+require("kitty_statusline")

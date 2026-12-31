@@ -5,13 +5,12 @@ vim.pack.add({
 local blink = require("blink.cmp")
 
 blink.setup({
-    keymap = { preset = "enter", ["<C-y>"] = { "select_and_accept" } },
     completion = {
         menu = { border = "none", draw = { treesitter = { "lsp" } } },
         documentation = { auto_show = true, auto_show_delay_ms = 200 },
     },
+
     cmdline = {
-        keymap = { preset = "cmdline", ["<Right>"] = false, ["<Left>"] = false },
         completion = {
             list = { selection = { preselect = false } },
             menu = {
@@ -24,5 +23,8 @@ blink.setup({
     },
 })
 
-local rename = { workspace = { fileOperations = { didRename = true, willRename = true } } }
-vim.lsp.config("*", { capabilities = blink.get_lsp_capabilities(rename) })
+vim.lsp.config("*", {
+    capabilities = blink.get_lsp_capabilities({
+        workspace = { fileOperations = { didRename = true, willRename = true } },
+    }),
+})

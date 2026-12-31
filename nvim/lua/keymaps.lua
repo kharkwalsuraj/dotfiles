@@ -1,5 +1,5 @@
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode" })
-vim.keymap.set('c', '<S-CR>', '<CR>:', { desc = 'Execute command and stay in command-line mode' })
+vim.keymap.set("c", "<S-CR>", "<CR>:", { desc = "Execute command and stay in command-line mode" })
 
 vim.keymap.set("n", "<Esc>", function()
     vim.cmd.nohlsearch()
@@ -29,8 +29,8 @@ vim.keymap.set("x", "<A-k>", ":m '<-2<cr>gv=gv", { silent = true, desc = "Move s
 
 vim.keymap.set("n", "U", "<C-r>", { desc = "Redo" })
 
-vim.keymap.set("n", "<leader>e", "<cmd>edit .<cr>", { desc = "Redo" })
+vim.keymap.set("n", "<leader>e", "<cmd>edit .<cr>", { desc = "Open dir.lua" })
 vim.keymap.set("n", "<leader>d", function()
     vim.diagnostic.setqflist()
-    vim.cmd('copen')
-end, {silent = true, desc = ""} )
+    vim.cmd("copen")
+end, { silent = true, desc = "" })

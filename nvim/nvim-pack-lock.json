@@ -17,10 +17,6 @@
       "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
-    "lualine.nvim": {
-      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
-      "src": "https://github.com/nvim-lualine/lualine.nvim"
-    },
     "mini.icons": {
       "rev": "a1cd71362cf7dbb60dd9cdcfbd3cda9665b2b4a4",
       "src": "https://github.com/nvim-mini/mini.icons"
@@ -29,17 +25,9 @@
       "rev": "e332261859814c307e72458222070f84b6d6f4e8",
       "src": "https://github.com/nvim-mini/mini.pairs"
     },
-    "mini.statusline": {
-      "rev": "5b71f198cf3a2039d1786362274316841379b665",
-      "src": "https://github.com/nvim-mini/mini.statusline"
-    },
     "nvim-treesitter": {
       "rev": "33948e31a38c921755a24f0b9edfdce29d257482",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
-    },
-    "nvim-web-devicons": {
-      "rev": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9",
-      "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "tiny-cmdline.nvim": {
       "rev": "8f5baa94dda890e8bcad6e303863a9b677e65707",

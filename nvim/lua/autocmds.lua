@@ -1,5 +1,5 @@
 vim.api.nvim_create_autocmd("FileType", {
-    group = vim.api.nvim_create_augroup("quit_with_q", { clear = true }),
+    group = vim.api.nvim_create_augroup("kharkwalsuraj/quit_with_q", { clear = true }),
     desc = "Quit utility buffers with q",
     pattern = { "git", "help", "man", "qf", "scratch" },
     callback = function(args)
@@ -10,7 +10,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
-    group = vim.api.nvim_create_augroup("highlight_ops", { clear = true }),
+    group = vim.api.nvim_create_augroup("kharkwalsuraj/highlight_ops", { clear = true }),
     desc = "Highlight yanked and pasted text",
     callback = function()
         vim.hl.hl_op({ higroup = "IncSearch", timeout = 150 })
