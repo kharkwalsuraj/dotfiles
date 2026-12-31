@@ -8,11 +8,17 @@ vim.keymap.set("n", "<Esc>", function()
 end, { desc = "Clear search and multicursors" })
 
 vim.keymap.set("n", "j", function()
-    return vim.v.count > 1 and ("m'" .. vim.v.count .. "j") or "gj"
+    if vim.v.count == 0 then
+        return "gj"
+    end
+    return (vim.v.count > 1 and ("m'" .. vim.v.count) or "") .. "j"
 end, { expr = true, desc = "Move down (wrapped)" })
 
 vim.keymap.set("n", "k", function()
-    return vim.v.count > 1 and ("m'" .. vim.v.count .. "k") or "gk"
+    if vim.v.count == 0 then
+        return "gk"
+    end
+    return (vim.v.count > 1 and ("m'" .. vim.v.count) or "") .. "k"
 end, { expr = true, desc = "Move up (wrapped)" })
 
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Half page down" })
