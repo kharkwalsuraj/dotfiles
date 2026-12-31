@@ -112,11 +112,22 @@ def draw(screen, column, parts):
         screen.draw(text)
 
 
+def git_head(path):
+    dot_git = os.path.join(path, ".git")
+
+    # Worktrees and submodules have a .git file that points to the real directory
+    if os.path.isfile(dot_git):
+        with open(dot_git) as pointer:
+            dot_git = os.path.join(path, pointer.read().strip().removeprefix("gitdir: "))
+
+    with open(os.path.join(dot_git, "HEAD")) as head:
+        return head.read().strip()
+
+
 def git_branch(path):
     while path != os.path.dirname(path):
         try:
-            with open(os.path.join(path, ".git", "HEAD")) as head:
-                return head.read().strip().removeprefix("ref: refs/heads/")[:30]
+            return git_head(path).removeprefix("ref: refs/heads/")[:30]
         except OSError:
             path = os.path.dirname(path)
 
