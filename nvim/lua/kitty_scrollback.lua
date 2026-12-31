@@ -11,10 +11,11 @@ return function(INPUT_LINE_NUMBER, CURSOR_LINE, CURSOR_COLUMN)
         paste = { ["+"] = "dms clipboard paste", ["*"] = "dms clipboard paste" },
         cache_enabled = true,
     }
-    vim.opt.scrollback = INPUT_LINE_NUMBER + CURSOR_LINE
 
     local term_buf = vim.api.nvim_create_buf(true, false)
     local term_io = vim.api.nvim_open_term(term_buf, {})
+    -- Keep everything kitty sends, wrapped rows included
+    vim.bo[term_buf].scrollback = 1000000
 
     vim.api.nvim_buf_set_keymap(term_buf, "n", "q", "<cmd>q<CR>", {})
 
