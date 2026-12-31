@@ -3,8 +3,9 @@ import time
 
 from kitty.boss import get_boss
 from kitty.fast_data_types import Screen, add_timer, get_options, wcswidth
-from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb
 from kitty.utils import color_as_int
+
+from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb
 
 BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN = range(7)
 
@@ -200,7 +201,7 @@ def neovim_status(variables):
 def kitty_status(window):
     path = window.cwd_of_child or ""
     home = os.path.expanduser("~")
-    short_path = "~" + path[len(home):] if path == home or path.startswith(home + "/") else path
+    short_path = "~" + path[len(home) :] if path == home or path.startswith(home + "/") else path
 
     left = []
 
