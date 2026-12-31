@@ -19,7 +19,7 @@ return function(INPUT_LINE_NUMBER, CURSOR_LINE, CURSOR_COLUMN)
 
     vim.api.nvim_buf_set_keymap(term_buf, "n", "q", "<cmd>q<CR>", {})
 
-    local group = vim.api.nvim_create_augroup("kharkwalsura/kitty_scrollback", {})
+    local group = vim.api.nvim_create_augroup("kharkwalsuraj/kitty_scrollback", {})
 
     local set_cursor = function()
         vim.api.nvim_feedkeys(tostring(INPUT_LINE_NUMBER) .. [[ggzt]], "n", true)
