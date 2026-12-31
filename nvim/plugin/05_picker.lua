@@ -1,4 +1,4 @@
-vim.pack.add({ "https://githubjcom/ibhagwan/fzf-lua" }, { confirm = false })
+vim.pack.add({ "https://github.com/ibhagwan/fzf-lua" }, { confirm = false })
 
 local fzf = require("fzf-lua")
 

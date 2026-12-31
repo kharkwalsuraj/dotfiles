@@ -11,7 +11,7 @@
     },
     "fzf-lua": {
       "rev": "14d424a8b8a1deae8fa85f2c19c75a01a09b9cb8",
-      "src": "https://githubjcom/ibhagwan/fzf-lua"
+      "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "gitsigns.nvim": {
       "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
