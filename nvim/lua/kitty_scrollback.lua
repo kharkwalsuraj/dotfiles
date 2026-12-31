@@ -4,13 +4,7 @@ return function(INPUT_LINE_NUMBER, CURSOR_LINE, CURSOR_COLUMN)
     vim.opt.showmode = false
     vim.opt.laststatus = 0
     vim.opt.ruler = false
-    vim.o.clipboard = "unnamedplus"
-    vim.g.clipboard = {
-        name = "dms",
-        copy = { ["+"] = "dms clipboard copy", ["*"] = "dms clipboard copy" },
-        paste = { ["+"] = "dms clipboard paste", ["*"] = "dms clipboard paste" },
-        cache_enabled = true,
-    }
+    require("clipboard")
 
     local term_buf = vim.api.nvim_create_buf(true, false)
     local term_io = vim.api.nvim_open_term(term_buf, {})
