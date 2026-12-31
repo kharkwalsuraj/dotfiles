@@ -1,13 +1,10 @@
 vim.pack.add({
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
-    "https://github.com/rafamadriz/friendly-snippets",
 }, { confirm = false })
 
 local blink = require("blink.cmp")
 
----@module "blink.cmp"
----@type blink.cmp.Config
-local opts = {
+blink.setup({
     keymap = { preset = "enter", ["<C-y>"] = { "select_and_accept" } },
     completion = {
         menu = { border = "none", draw = { treesitter = { "lsp" } } },
@@ -25,11 +22,7 @@ local opts = {
             ghost_text = { enabled = true },
         },
     },
-}
+})
 
-blink.setup(opts)
-
--- Servers also get blink's capabilities and file rename support
----@type lsp.ClientCapabilities
 local rename = { workspace = { fileOperations = { didRename = true, willRename = true } } }
 vim.lsp.config("*", { capabilities = blink.get_lsp_capabilities(rename) })
