@@ -1,3 +1,6 @@
+-- Goal: Use Kitty's tabline as a single unified bar showing both Kitty info and Neovim info.
+-- Approach: Store Neovim stats in Kitty user variables, then render them in Kitty's tabbar.
+-- Note: This might not be the best way to do it, just what I came up with—let me know if you know a better approach.
 if not vim.env.KITTY_WINDOW_ID then
     return
 end
