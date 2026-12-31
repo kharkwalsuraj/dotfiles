@@ -33,7 +33,7 @@ check_required_tools() {
     for tool in "${REQUIRED_TOOLS[@]}"; do
         command -v "$tool" > /dev/null || missing_tools+=("$tool")
     done
-    if (( ${#missing_tools[@]} > 0 )); then
+    if ((${#missing_tools[@]} > 0)); then
         log_error "Missing required tools: ${missing_tools[*]}"
         log_info "Install them and run this script again."
         exit 1
@@ -121,7 +121,7 @@ echo
 log_info "Refreshing font cache"
 fc-cache -f "$FONTS_DIR"
 
-if (( ${#failed_fonts[@]} > 0 )); then
+if ((${#failed_fonts[@]} > 0)); then
     log_warn "Done, but these fonts failed: ${failed_fonts[*]}"
     exit 1
 fi
