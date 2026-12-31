@@ -28,10 +28,4 @@ if status is-interactive
         set -gx FZF_CTRL_R_OPTS '--layout=reverse'
         fzf --fish | source
     end
-
-    # Prompt
-    if type -q starship; and test "$TERM" != linux
-        starship init fish | source
-        enable_transience
-    end
 end
