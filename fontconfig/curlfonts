@@ -73,9 +73,15 @@ download_font() {
         rm -f "$staging_dir/$file_name"
     fi
 
-    rm -rf "$target_dir"
-    mkdir -p "$target_dir"
-    if ! cp -f "$staging_dir"/*.ttf "$target_dir"; then
+    # Copy next to the old font first, so a failed copy leaves it in place
+    local new_dir="$target_dir.new"
+    rm -rf "$new_dir"
+    if ! mkdir -p "$new_dir" || ! cp -f "$staging_dir"/*.ttf "$new_dir"; then
+        rm -rf "$new_dir"
+        record_failure "$name"
+        return 1
+    fi
+    if ! rm -rf "$target_dir" || ! mv "$new_dir" "$target_dir"; then
         record_failure "$name"
         return 1
     fi
