@@ -88,13 +88,7 @@ download_font() {
     log_ok "Installed $name to $target_dir"
 }
 
-log_info "This script downloads fonts into $FONTS_DIR using curl."
-log_info "Fonts: Google Sans Flex (sans), BlexMono Nerd Font Mono (mono), Noto Sans (many scripts, incl. Hindi and CJK), Noto Serif (Latin and Devanagari), Noto Color Emoji."
-log_info "Checking required tools: ${REQUIRED_TOOLS[*]}"
 check_required_tools
-log_ok "All required tools found."
-read -r -p "${YELLOW}[Warn]${RESET}  Press Enter to proceed or Ctrl+C to abort... "
-echo
 
 download_font "GoogleSansFlex" "$GOOGLE_FONTS_URL/googlesansflex/GoogleSansFlex[ROND,opsz,slnt,wdth,wght].ttf"
 download_font "BlexMonoNerdFontMono" "$NERD_FONTS_URL/IBMPlexMono.tar.xz"
